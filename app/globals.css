@@ -1,0 +1,120 @@
+/* app/globals.css */
+:root {
+  --w: #fff; --off: #f5f8f6; --paper: #ebf2ee; --b: #111;
+  --t: #0c6b4f; --tl: #c8eadf; --t2: #0a5540;
+  --bl: #1745c4; --bll: #dde8ff;
+  --r: #d42a2a; --rl: #fde8e8;
+  --y: #c97a00; --yl: #fff3d6;
+  --mu: #5c6b63;
+  --sh: 3px 3px 0 #111; --shb: 5px 5px 0 #111; --shs: 2px 2px 0 #111;
+  --rad: 10px; --rad-lg: 16px;
+  --fd: 'Syne', sans-serif; --fb: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; font-family: var(--fb); font-size: 15px; color: var(--b); }
+
+body {
+  background-color: #f0f5f2;
+  background-image: radial-gradient(#b5cfc0 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 18px; font-family: var(--fb); font-size: 13px; font-weight: 500;
+  border: 2px solid var(--b); border-radius: var(--rad); cursor: pointer;
+  box-shadow: var(--shs); transition: transform .07s, box-shadow .07s;
+  background: var(--w); color: var(--b); line-height: 1; text-decoration: none;
+  white-space: nowrap;
+}
+.btn:hover { transform: translate(-1px,-1px); box-shadow: var(--sh); }
+.btn:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--b); }
+.btn.teal { background: var(--t); color: #fff; }
+.btn.blue { background: var(--bl); color: #fff; }
+.btn.lg { padding: 13px 28px; font-size: 15px; font-weight: 600; box-shadow: var(--sh); }
+.btn.sm { padding: 6px 13px; font-size: 12px; }
+.btn.full { width: 100%; }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important; box-shadow: var(--shs) !important; }
+
+/* Form inputs */
+.fgroup { margin-bottom: 16px; }
+.fgroup label {
+  display: block; font-size: 11px; font-weight: 500; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--mu); margin-bottom: 6px;
+}
+.finput {
+  width: 100%; padding: 11px 13px; background: var(--off); border: 2px solid var(--b);
+  border-radius: var(--rad); font-family: var(--fb); font-size: 14px; color: var(--b);
+  outline: none; transition: border-color .15s;
+}
+.finput:focus { border-color: var(--t); box-shadow: 0 0 0 3px rgba(12,107,79,.12); }
+.finput::placeholder { color: #9ab0a4; }
+.ferr {
+  background: var(--rl); border: 2px solid var(--r); border-radius: var(--rad);
+  padding: 9px 13px; font-size: 13px; color: var(--r); font-weight: 500; margin-bottom: 14px;
+}
+
+/* Score pills */
+.sp {
+  display: inline-flex; align-items: center; padding: 2px 7px;
+  border: 1.5px solid var(--b); border-radius: 4px; font-size: 9px; font-weight: 700; text-transform: uppercase;
+}
+.sp-immediate { background: var(--rl); border-color: var(--r); color: var(--r); }
+.sp-urgent    { background: var(--yl); border-color: var(--y); color: var(--y); }
+.sp-routine   { background: var(--tl); border-color: var(--t); color: var(--t); }
+.sp-elective  { background: var(--bll); border-color: var(--bl); color: var(--bl); }
+
+/* Tags */
+.tgs { display: flex; flex-wrap: wrap; gap: 5px; }
+.tg {
+  padding: 3px 9px; border: 1.5px solid var(--b); border-radius: 5px;
+  font-size: 11px; font-weight: 500; background: var(--w); box-shadow: var(--shs);
+}
+.tg-r { background: var(--rl); border-color: var(--r); color: var(--r); }
+.tg-g { background: var(--tl); border-color: var(--t); color: var(--t); }
+.tg-b { background: var(--bll); border-color: var(--bl); color: var(--bl); }
+.tg-y { background: var(--yl); border-color: var(--y); color: var(--y); }
+
+/* Report grid */
+.rg { padding: 19px 23px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 1080px; }
+.rc { background: var(--w); border: 2px solid var(--b); border-radius: var(--rad); padding: 15px; box-shadow: var(--shs); }
+.rc.full { grid-column: 1 / -1; }
+.rl {
+  font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+  color: var(--mu); margin-bottom: 10px; display: flex; align-items: center; gap: 7px;
+}
+.rl::after { content: ''; flex: 1; height: 1.5px; background: var(--paper); }
+.sl { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--mu); margin-bottom: 5px; }
+
+/* Rocky raccoon animation */
+@keyframes roam {
+  0%   { bottom: 18px; right: 22px; transform: scaleX(1); }
+  18%  { bottom: 18px; right: 160px; transform: scaleX(1); }
+  35%  { bottom: 18px; right: 160px; transform: scaleX(-1); }
+  52%  { bottom: 18px; right: 22px; transform: scaleX(-1); }
+  62%  { bottom: 18px; right: 22px; transform: scaleX(1); }
+  74%  { bottom: 52px; right: 22px; transform: scaleX(1); }
+  82%  { bottom: 18px; right: 22px; transform: scaleX(1); }
+  100% { bottom: 18px; right: 22px; transform: scaleX(1); }
+}
+@keyframes wiggle {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(-8deg); }
+  50%  { transform: rotate(8deg); }
+  75%  { transform: rotate(-4deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes bounceMsg {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes bounceDot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-7px); }
+}
